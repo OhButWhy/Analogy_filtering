@@ -1,57 +1,58 @@
-# Word2Vec Utils
 
----
+# Аналогии с фильтрацией на Word2Vec
 
-Набор файлов для работы с предобученной моделью Word2Vec через `gensim`:
-- `word2vec_utils.py` — две функции: `most_similar`, `analogy`.
-- `main.py` — CLI для удобного запуска.
-- `requirements.txt` — зависимости.
+## Описание
 
-## Обзор возможностей
-- Найти похожие слова (`most_similar`).
-- Решать аналогии вида `king - man + woman` (`analogy`).
+Этот проект реализует поиск аналогий с фильтрацией по наличию слова в словаре предобученной модели Word2Vec (Google News, через библиотеку gensim).
 
----
+- Интерактивный ввод: можно задать positive и negative слова для аналогии.
+- Результат выводится только если слово реально присутствует в словаре модели.
+- Для каждого найденного слова выводится косинусное сходство и частота (если доступна).
 
----
+## Структура проекта
 
-## Установка (рекомендовано: виртуальное окружение)
+- `analogy_with_filter.py` — основной скрипт для поиска аналогий с фильтрацией.
+- `word2vec_utils.py` — функции для загрузки модели и поиска аналогий (заимствовано у сокурсников).
+- `requirements.txt` — зависимости (gensim).
 
-### Linux / macOS
+## Установка
+
+1. Создайте виртуальное окружение (рекомендуется):
+   ```bash
+   python -m venv .venv
+   .\.venv\Scripts\Activate.ps1  # Windows
+   # или
+   source .venv/bin/activate     # Linux/macOS
+   ```
+2. Установите зависимости:
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+## Использование
+
+Запустите скрипт:
 ```bash
-# создать venv и активировать
-python3 -m venv .venv
-source .venv/bin/activate
-
-# обновить pip и установить зависимости
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-### Windows
-
-```bash
-python -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-```
-
----
-
----
-
-## Примеры использования
-
-```bash
-# самый простой: похожие слова
-python main.py similar --word king --topn 5
+python analogy_with_filter.py
 ```
 
-```bash
-# пример аналогии
-python main.py analogy --positive king woman --negative man --topn 5
+В интерактивном режиме введите слова для аналогии через пробел:
+- Слова с минусом (`-word`) попадут в negative.
+- Остальные — в positive.
+- Введите `+` для базовой аналогии (king - man + woman).
+
+**Пример:**
+```
+Введите слова для аналогии (пример: king woman -man), либо '+' для базовой аналогии:
+king woman -man
+Результат: queen
+  - Косинусное сходство (score): 0.7118 (чем ближе к 1, тем больше смысловая близость)
+  - Частота слова в корпусе: 2989709 (количество вхождений в обучающем тексте)
 ```
 
+## Зависимости
+- Python 3.7+
+- gensim >=4.0,<5.0
 
-
-
+## Авторство
+Часть кода (файл `word2vec_utils.py`) заимствована из репозитория (https://github.com/Nek1tt/AI-development). Вся логика фильтрации, интерактивного ввода и пользовательского интерфейса реализована самостоятельно.
